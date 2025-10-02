@@ -1,0 +1,16 @@
+<div>
+    <h1>{{ titulo }}</h1>
+    <ul>
+        <li *ngFor="let item of productos; let i = index">
+            {{ item.nombre }} - 
+            
+            <span 
+                [ngStyle]="{
+                    'color': item.stock <= 5 ? 'red' : 'black',
+                    'font-weight': item.stock <= 5 ? 'bold' : 'normal'
+                }">
+                Stock: {{ item.stock }} Unidades
+            </span>
+        </li>
+    </ul>
+</div>
